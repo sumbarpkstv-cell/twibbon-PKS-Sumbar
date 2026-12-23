@@ -53,6 +53,7 @@ input:focus-visible+.btn{outline:3px solid var(--ink)}
   <button class="main" id="save">Simpan foto</button>
 </div>
 <div id="result" hidden><p>Kalau foto tidak terunduh, tekan lama gambar ini lalu pilih simpan.</p><img id="out" alt="Hasil twibbon"></div>
+<button id="share" style="margin-top:12px">Bagikan link</button>
 </main>
 <script>
 // Daftar bingkai = nama file PNG di folder yang sama. Link: ?t=nama
@@ -153,6 +154,16 @@ $('save').onclick=()=>{
     const a=document.createElement('a');a.href=url;a.download=name+'-pks-sumbar.png';
     document.body.appendChild(a);a.click();a.remove();
   },'image/png');
+};
+
+$('share').onclick=async()=>{
+  const url=location.href;
+  try{
+    if(navigator.share)await navigator.share({title:'Twibbon PKS Sumbar',text:'Yuk pasang fotomu di Twibbon PKS Sumbar',url});
+    else{await navigator.clipboard.writeText(url);$('share').textContent='Link tersalin'}
+  }catch(e){
+    if(e.name!=='AbortError')$('share').textContent='Salin link dari kolom alamat browser';
+  }
 };
 </script>
 </body>
